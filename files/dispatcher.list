@@ -1,0 +1,7 @@
+# setid destination flags priority attrs
+# carrier trunks (A preferred)
+1 sip:127.0.0.1:5071 0 10 name=carrier-a
+1 sip:127.0.0.1:5072 0 5 name=carrier-b
+# E911 trunks (only ever used for 911/933)
+2 sip:127.0.0.1:5081 0 10 name=e911-a
+2 sip:127.0.0.1:5082 0 5 name=e911-b

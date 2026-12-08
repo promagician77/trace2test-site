@@ -1,0 +1,7 @@
+{
+  "name": "trace2test-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static demo page: failed SIP calls turned into regression tests on Kamailio and SIPp.",
+  "scripts": {}
+}

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<scenario name="uac">
+  <send retrans="500">
+    <![CDATA[
+INVITE sip:[service]@[remote_ip]:[remote_port] SIP/2.0
+Via: SIP/2.0/[transport] [local_ip]:[local_port];branch=[branch]
+From: <sip:+12145550100@larkspur.example>;tag=[pid]SIPpTag00[call_number]
+To: <sip:[service]@larkspur.example>
+Call-ID: [call_id]
+CSeq: 1 INVITE
+Contact: <sip:+12145550100@127.0.0.1:5101>
+Max-Forwards: 70
+Content-Type: application/sdp
+Content-Length: [len]
+
+v=0
+o=- 1 1 IN IP4 [local_ip]
+s=-
+c=IN IP4 [local_ip]
+t=0 0
+m=audio [media_port] RTP/AVP 0 8 101
+a=rtpmap:0 PCMU/8000
+a=rtpmap:8 PCMA/8000
+a=rtpmap:101 telephone-event/8000
+]]>
+  </send>
+  <recv response="100" optional="true"/>
+  <recv response="180" optional="true"/>
+  <recv response="183" optional="true"/>
+  <recv response="200" rrs="true" rtd="true">
+    <action>
+      <ereg regexp="127\.0\.0\.1:5082" search_in="hdr" header="Contact:" check_it="true" assign_to="f0"/>
+    </action>
+  </recv>
+  <send>
+    <![CDATA[
+ACK [next_url] SIP/2.0
+Via: SIP/2.0/[transport] [local_ip]:[local_port];branch=[branch]
+[routes]
+From: <sip:+12145550100@larkspur.example>;tag=[pid]SIPpTag00[call_number]
+To: <sip:[service]@larkspur.example>[peer_tag_param]
+Call-ID: [call_id]
+CSeq: 1 ACK
+Contact: <sip:+12145550100@127.0.0.1:5101>
+Max-Forwards: 70
+Content-Length: 0
+]]>
+  </send>
+  <pause milliseconds="150"/>
+  <send retrans="500">
+    <![CDATA[
+BYE [next_url] SIP/2.0
+Via: SIP/2.0/[transport] [local_ip]:[local_port];branch=[branch]
+[routes]
+From: <sip:+12145550100@larkspur.example>;tag=[pid]SIPpTag00[call_number]
+To: <sip:[service]@larkspur.example>[peer_tag_param]
+Call-ID: [call_id]
+CSeq: 2 BYE
+Contact: <sip:+12145550100@127.0.0.1:5101>
+Max-Forwards: 70
+Content-Length: 0
+]]>
+  </send>
+  <recv response="200" crlf="true"/>
+  <Reference variables="f0"/>
+</scenario>

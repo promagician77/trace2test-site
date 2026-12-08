@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Every failed call becomes a test: a Kamailio and SIPp lab</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="js/app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <p class="kicker">Worked sample for a carrier SIP role. Larkspur Mobile is a fictional agent-first mobile network; every call on this page was placed for real, through Kamailio 5.7, by SIPp.</p>
+  <h1>Every failed call becomes a&nbsp;test</h1>
+  <p class="lede" id="lede"></p>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <div role="tablist" aria-label="Sections">
+    <button role="tab" id="t-incidents" aria-controls="p-incidents" aria-selected="true">Failed calls</button>
+    <button role="tab" id="t-suite" aria-controls="p-suite" aria-selected="false" tabindex="-1">Regression suite</button>
+    <button role="tab" id="t-trust" aria-controls="p-trust" aria-selected="false" tabindex="-1">Caller trust</button>
+    <button role="tab" id="t-mutants" aria-controls="p-mutants" aria-selected="false" tabindex="-1">Mutation run</button>
+    <button role="tab" id="t-agents" aria-controls="p-agents" aria-selected="false" tabindex="-1">Agent workflow</button>
+    <button role="tab" id="t-measured" aria-controls="p-measured" aria-selected="false" tabindex="-1">Measured</button>
+  </div>
+</nav>
+<main id="main">
+  <section role="tabpanel" id="p-incidents" aria-labelledby="t-incidents" tabindex="0"></section>
+  <section role="tabpanel" id="p-suite" aria-labelledby="t-suite" tabindex="0" hidden></section>
+  <section role="tabpanel" id="p-trust" aria-labelledby="t-trust" tabindex="0" hidden></section>
+  <section role="tabpanel" id="p-mutants" aria-labelledby="t-mutants" tabindex="0" hidden></section>
+  <section role="tabpanel" id="p-agents" aria-labelledby="t-agents" tabindex="0" hidden></section>
+  <section role="tabpanel" id="p-measured" aria-labelledby="t-measured" tabindex="0" hidden></section>
+</main>
+<div id="live" class="sr" aria-live="polite"></div>
+<footer class="foot">
+  <p>Fictional network, numbers, carriers and certificates. The incidents are reproductions planted in the config, not reports from a real network. Signaling only: no RTP media was sent.</p>
+  <p>Prepared by Santiago</p>
+</footer>
+</body>
+</html>
